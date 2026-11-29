@@ -6,24 +6,40 @@
   <title>Jonas</title>
   <link rel="icon" href="/channelprofile.jpg">
   <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
     body {
       font-family: sans-serif;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      height: 100vh;
+      justify-content: safe center; /* never cut off the top */
+      text-align: center;
+      min-height: 100vh;
+      min-height: 100dvh;
       margin: 0;
+      padding: 40px 12px 8px; /* top space keeps the clock clear */
       background: #111;
       color: white;
+      /* text shrinks on short or narrow screens */
+      font-size: clamp(10px, min(2.5vh, 4vw), 18px);
+      line-height: 1.25;
+    }
+    h1 {
+      font-size: clamp(16px, min(4.5vh, 6vw), 32px);
+      margin: 0 0 1vh;
+    }
+    p {
+      margin: 0.55vh 0;
     }
     a {
       color: #aef;
-      font-size: 1.2rem;
     }
-#clock-link {
+    #clock-link {
       position: fixed;
-      top: 16px;
+      top: 10px;
       right: 20px;
       text-decoration: none;
     }
@@ -34,6 +50,9 @@
     #clock-link:hover #clock {
       color: #aef;
     }
+    #source-link {
+      margin-top: 0.8vh;
+    }
   </style>
 </head>
 <body>
@@ -41,31 +60,23 @@
   <h1>Welcome to My page! (I'm Jonas btw)</h1>
   <p><a href="/socials">socials →</a></p>
   <p><a href="/yt">Featured video →</a></p>
-   <p><a href="https://sites.google.com/view/sgmrtforhelp/singapore-transportation-wiki-sorta" target="_blank" rel="noopener noreferrer">Singapore public transportation wiki (made by me 😊) →</a></p>
+  <p><a href="https://sites.google.com/view/sgmrtforhelp/singapore-transportation-wiki-sorta" target="_blank" rel="noopener noreferrer">Singapore public transportation wiki (made by me 😊) →</a></p>
   <p><a href="/transportsgtourists">SG Bus Tips for Tourists (powerpoint)</a></p>
-<p>
-  <a href="/ubo">uBlock Origin</a>
-  (fan made also no darkmode so if u want darkmode use
-  <a href="https://darkreader.org/">darkreader</a>)
-</p>
   <p>
-  <a href="/autoplaystopper">autoplaystopper</a>
-  (fan made also no darkmode so if u want darkmode use
-  <a href="https://darkreader.org/">darkreader</a>)
-</p>
-    <p>
-  <a href="/cromite">cromite</a>
-      <p>
-  <a href="/discaptcha">discaptcha</a>
-      <p>
-  <a href="/morphe">morphe android (redirect)</a>
-</p>
+    <a href="/ubo">uBlock Origin</a>
+    (fan made also no darkmode so if u want darkmode use
+    <a href="https://darkreader.org/">darkreader</a>)
+  </p>
   <p>
-  <a href="/searxng">SearXNG (redirect to my instance)</a>
-</p>
-  <p>
-    <a href="/aboutme">about me</a>
-</p>
+    <a href="/autoplaystopper">autoplaystopper</a>
+    (fan made also no darkmode so if u want darkmode use
+    <a href="https://darkreader.org/">darkreader</a>)
+  </p>
+  <p><a href="/cromite">cromite</a></p>
+  <p><a href="/discaptcha">discaptcha</a></p>
+  <p><a href="/morphe">morphe android (redirect)</a></p>
+  <p><a href="/searxng">SearXNG (redirect to my instance)</a></p>
+  <p><a href="/aboutme">about me</a></p>
   <a
     id="source-link"
     href="https://codeberg.org/Jonas8272/pages"
