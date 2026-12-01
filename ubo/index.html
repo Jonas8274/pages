@@ -334,13 +334,15 @@
       uboMv3:   'https://github.com/uBlockOrigin/uBlock-issues/wiki/About-Google-Chrome%27s-%22This-extension-may-soon-no-longer-be-supported%22',
       subol:   'https://apps.apple.com/us/app/ublock-origin-lite/id6745342698',
       eubol:   'https://microsoftedge.microsoft.com/addons/detail/ublock-origin-lite/cimighlppcgcoapaliogpjjdehbnofhn',
+      ladybird: 'https://ladybird.org/',
     };
 
-    const names = { firefox:'Firefox', brave:'Brave', edge:'Edge', opera:'Opera', chrome:'Chrome/Chromium', safari:'Safari', other:'Unknown browser' };
+    const names = { firefox:'Firefox', brave:'Brave', edge:'Edge', opera:'Opera', chrome:'Chrome/Chromium', safari:'Safari', ladybird:'Ladybird', other:'Unknown browser' };
 
     function detect() {
       const ua = navigator.userAgent;
       const vendor = navigator.vendor || '';
+      if (/Ladybird/i.test(ua)) return 'ladybird';
       if (/Edg\//.test(ua))   return 'edge';
       if (/OPR\/|Opera\//.test(ua)) return 'opera';
       if (/Firefox\//.test(ua)) return 'firefox';
@@ -493,6 +495,33 @@
           btnLabel: 'Add to Opera',
           btnPrimary: true,
         });
+      }
+
+      else if (browser === 'ladybird') {
+        html += card({
+          primary: false,
+          iconHtml: shieldSvg('#888780', false),
+          iconBg: 'gray',
+          title: 'uBlock Origin',
+          badge: '',
+          badgeClass: '',
+          desc: "Ladybird doesn't support browser extensions yet, so uBlock Origin can't be installed.",
+          link: '',
+          disabled: true,
+        });
+        html += card({
+          primary: true,
+          iconHtml: shieldSvg('#0F6E56', false),
+          iconBg: 'red',
+          title: 'Built-in ad blocker',
+          badge: 'Use this instead',
+          badgeClass: 'badge-red',
+          desc: 'Ladybird has its own ad and tracker blocker with selectable filter lists (like EasyList and EasyPrivacy) and support for custom uBO-style filters. You can turn it on in the first-run screen or in Settings.',
+          link: LINKS.ladybird,
+          btnLabel: 'Ladybird',
+          btnPrimary: true,
+        });
+        noteHTML = `Ladybird is still an alpha (Linux and macOS only), so its blocker may not catch everything, for example some YouTube ads. If a page breaks, you can turn content blocking off for just that site from the address bar.`;
       }
 
       else if (browser === 'safari') {

@@ -12,6 +12,7 @@
 <li><a href="https://www.microsoft.com/edge">Edge</a> (yuck)</li>
 <li><a href="https://vivaldi.com/">Vivaldi</a></li>
 <li><a href="https://www.firefox.com/">Firefox</a></li>
+<li><a href="https://ladybird.org/">Ladybird</a> (alpha, Linux and macOS only)</li>
 </ul>
 
 <h2>How to stop autoplay</h2>
@@ -34,6 +35,11 @@ Set it to <b>Block</b>.</p>
 <h3>Vivaldi</h3>
 <p>Settings &gt; Privacy and Security &gt; Default Permissions<br>
 Set Autoplay to <b>Block</b>. On newer versions it may be under Settings &gt; Webpages &gt; Site Settings.</p>
+
+<h3>Ladybird</h3>
+<p>Click the site settings button in the address bar to open the site settings popover, which has an Autoplay control (it can be set to block audio).<br>
+There may also be a default for all sites somewhere in Settings, but I couldn't confirm that.<br>
+Ladybird has no extension support yet, so the built-in setting is the only option. It is also an alpha, so these menus may change.</p>
 
 <p><i>Note: Brave, Edge and Vivaldi are all built on Chromium, and none of them can stop every video and some sites will get around the setting. If a site still autoplays, an extension that disables HTML5 autoplay may help (although I havent faced any issues).</i></p>
 

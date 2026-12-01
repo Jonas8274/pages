@@ -349,17 +349,19 @@
     edgeaps:   'https://www.microsoft.com/en-us/edge/learning-center/manage-autoplay?form=MA13I2',
     safariaps:   'https://www.reddit.com/r/ios/comments/rh1xf0/turn_off_autoplay_on_safari/',
     firefoxaps:   'https://support.mozilla.org/en-US/kb/block-autoplay',
+    ladybirdaps:   'https://ladybird.org/newsletter/2026-10-31/',
   };
 
   const MV3_DESC = `developer has noted that support has ended for the extension and urges people to move to other browsers like <a href="${LINKS.brave_dl}" target="_blank" rel="noopener noreferrer">brave</a> or <a href="${LINKS.firefox_dl}" target="_blank" rel="noopener noreferrer">firefox</a>, yes there are other browsers but those 2 are the main ones, <a href="https://github.com/kenijo/AutoplayStopperMV3/issues/15#issuecomment-5879022897" target="_blank" rel="noopener noreferrer">Source</a> (also other browsers that can block autoplay)`;
 
   const MV2_DESC = `Original MV2 version is broken on newer versions of chrome that dont support mv2 and its also not supported by the developer who last updated it back in 2023 seems offline but still listed if you want to try it on another browser. See the <a href="https://developer.chrome.com/docs/extensions/develop/migrate/mv2-deprecation-timeline" target="_blank" rel="noopener noreferrer">MV2 deprecation timeline</a> for details (update: has been removed from the chrome web store the link will now redirect to chrome stats)`;
 
-  const names = { firefox:'Firefox', brave:'Brave', edge:'Edge', opera:'Opera', chrome:'Chrome', safari:'Safari', other:'Unknown browser' };
+  const names = { firefox:'Firefox', brave:'Brave', edge:'Edge', opera:'Opera', chrome:'Chrome', safari:'Safari', ladybird:'Ladybird', other:'Unknown browser' };
 
   function detect() {
     const ua = navigator.userAgent;
     const vendor = navigator.vendor || '';
+    if (/Ladybird/i.test(ua))      return 'ladybird';
     if (/Edg\//.test(ua))          return 'edge';
     if (/OPR\/|Opera\//.test(ua))  return 'opera';
     if (/Firefox\//.test(ua))      return 'firefox';
@@ -588,6 +590,33 @@
         btnPrimary: false,
       });
       noteHTML = `⚠ autoplayStopper is not supported anymore. Install other browsers above.`;
+    }
+
+    else if (browser === 'ladybird') {
+      html += card({
+        primary: false,
+        iconHtml: halfPauseSvg('#888780'),
+        iconBg: 'gray',
+        title: 'AutoplayStopper',
+        badge: '',
+        badgeClass: '',
+        desc: "Ladybird doesn't support browser extensions yet, so AutoplayStopper can't be installed.",
+        link: '',
+        disabled: true,
+      });
+      html += card({
+        primary: true,
+        iconHtml: halfPauseSvg('#CF0000'),
+        iconBg: 'blue',
+        title: 'Built-in autoplay setting',
+        badge: 'Recommended',
+        badgeClass: 'badge-blue',
+        desc: 'Click the site settings button in the address bar. The popover there has an Autoplay control (it can be set to block audio).',
+        link: LINKS.ladybirdaps,
+        btnLabel: 'See how',
+        btnPrimary: true,
+      });
+      noteHTML = `Ladybird is still an alpha (Linux and macOS only), so this setting may move or change. There may also be a default for all sites somewhere in Settings, but I couldn't confirm that.`;
     }
 
     else if (browser === 'safari') {
