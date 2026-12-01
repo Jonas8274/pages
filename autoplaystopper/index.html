@@ -600,7 +600,7 @@
         title: 'AutoplayStopper',
         badge: '',
         badgeClass: '',
-        desc: "Ladybird doesn't support browser extensions yet, so AutoplayStopper can't be installed.",
+        desc: "Ladybird doesn't support extensions yet, so autoplayStopper can't be installed",
         link: '',
         disabled: true,
       });
@@ -611,12 +611,12 @@
         title: 'Built-in autoplay setting',
         badge: 'Recommended',
         badgeClass: 'badge-blue',
-        desc: 'Click the site settings button in the address bar. The popover there has an Autoplay control (it can be set to block audio).',
+        desc: 'Click the site settings button in the address bar. The popover there has an Autoplay control (it can be set to block audio and/or video).',
         link: LINKS.ladybirdaps,
         btnLabel: 'See how',
         btnPrimary: true,
       });
-      noteHTML = `Ladybird is still an alpha (Linux and macOS only), so this setting may move or change. There may also be a default for all sites somewhere in Settings, but I couldn't confirm that.`;
+      noteHTML = `Ladybird is still an alpha (Linux and macOS ONLY), so this setting may move or change. There may also be a default for all sites somewhere in Settings, but I forgot when testing I assume when enabling this it will affect all sites though you can tell me if it works.`;
     }
 
     else if (browser === 'safari') {
@@ -627,7 +627,7 @@
         title: 'Safari — not supported (on browser)',
         badge: '',
         badgeClass: '',
-        desc: 'AutoplayStopper is not available for <strong>Safari</strong>.',
+        desc: 'autoplayStopper is not available for <strong>Safari</strong>.',
         link: '',
         disabled: true,
       });
